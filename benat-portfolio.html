@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beñat — Legal &amp; Sales</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14213D;
+    --ink-2:#1D2E52;
+    --paper:#E9E6DC;
+    --paper-2:#DFDBCC;
+    --brass:#A6803C;
+    --oxblood:#7A2E2E;
+    --muted:#5B5B52;
+    --white:#F7F5EF;
+    --rule: rgba(20,33,61,0.18);
+    --serif: 'Spectral', Georgia, serif;
+    --sans: 'Inter', -apple-system, sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.55;
+  }
+  a{color:inherit;}
+
+  /* ---------- layout ---------- */
+  .wrap{
+    display:grid;
+    grid-template-columns: 300px 1fr;
+    min-height:100vh;
+  }
+  @media (max-width:860px){
+    .wrap{grid-template-columns:1fr;}
+  }
+
+  /* ---------- sidebar / docket ---------- */
+  .docket{
+    background:var(--ink);
+    color:var(--paper);
+    padding:44px 32px;
+    position:sticky;
+    top:0;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+  }
+  @media (max-width:860px){
+    .docket{position:relative; height:auto; padding:32px 24px;}
+  }
+  .docket-top .case-no{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.12em;
+    color:var(--brass);
+    text-transform:uppercase;
+    margin-bottom:22px;
+  }
+  .docket-top .in-re{
+    font-family:var(--mono);
+    font-size:10px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:rgba(247,245,239,0.55);
+    margin-bottom:6px;
+  }
+  .docket-top h1{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:34px;
+    line-height:1.15;
+    margin-bottom:6px;
+  }
+  .docket-top .role-line{
+    font-family:var(--sans);
+    font-size:14px;
+    color:rgba(247,245,239,0.72);
+    margin-bottom:28px;
+    border-left:2px solid var(--brass);
+    padding-left:10px;
+  }
+  nav.exhibits{
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+    margin-top:10px;
+  }
+  nav.exhibits a{
+    text-decoration:none;
+    font-family:var(--mono);
+    font-size:12.5px;
+    letter-spacing:0.03em;
+    color:rgba(247,245,239,0.78);
+    padding:9px 0;
+    border-bottom:1px solid rgba(247,245,239,0.12);
+    display:flex;
+    justify-content:space-between;
+    transition:color .15s ease, padding-left .15s ease;
+  }
+  nav.exhibits a:hover{
+    color:var(--brass);
+    padding-left:4px;
+  }
+  nav.exhibits a .tag{color:var(--brass); margin-right:8px;}
+
+  .docket-bottom{
+    font-family:var(--mono);
+    font-size:10.5px;
+    color:rgba(247,245,239,0.4);
+    letter-spacing:0.05em;
+    line-height:1.7;
+  }
+  .btn-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:20px;
+  }
+  .print-btn{
+    display:inline-block;
+    background:transparent;
+    border:1px solid var(--brass);
+    color:var(--brass);
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    padding:10px 14px;
+    cursor:pointer;
+    text-decoration:none;
+    transition:background .15s ease, color .15s ease;
+  }
+  .print-btn:hover{background:var(--brass); color:var(--ink);}
+
+  .org-link{
+    color:var(--muted);
+    font-style:italic;
+    text-decoration:none;
+    border-bottom:1px dotted var(--muted);
+    transition:color .15s ease, border-color .15s ease;
+  }
+  .org-link:hover{
+    color:var(--oxblood);
+    border-color:var(--oxblood);
+  }
+
+  /* ---------- main content ---------- */
+  main{padding:56px 64px 100px; max-width:760px;}
+  @media (max-width:860px){ main{padding:40px 24px 80px;} }
+
+  .lede{
+    font-family:var(--serif);
+    font-size:20px;
+    line-height:1.6;
+    color:var(--ink);
+    padding-bottom:36px;
+    margin-bottom:36px;
+    border-bottom:1px solid var(--rule);
+  }
+  .lede em{font-style:italic; color:var(--oxblood);}
+
+  section.exhibit{
+    margin-bottom:52px;
+    scroll-margin-top:24px;
+  }
+  .exhibit-head{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    margin-bottom:22px;
+  }
+  .exhibit-head .letter{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--white);
+    background:var(--oxblood);
+    padding:3px 8px;
+  }
+  .exhibit-head h2{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:24px;
+    letter-spacing:0.01em;
+  }
+
+  .entry{
+    padding:20px 0;
+    border-top:1px solid var(--rule);
+  }
+  .entry:last-child{padding-bottom:0;}
+  .entry-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    flex-wrap:wrap;
+    gap:6px 16px;
+    margin-bottom:10px;
+  }
+  .entry-head h3{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:17px;
+  }
+  .entry-head .place{
+    font-size:14px;
+    color:var(--muted);
+    font-style:italic;
+  }
+  .entry-head .dates{
+    font-family:var(--mono);
+    font-size:11.5px;
+    color:var(--brass);
+    letter-spacing:0.04em;
+    white-space:nowrap;
+  }
+  ul.points{list-style:none;}
+  ul.points li{
+    position:relative;
+    padding-left:18px;
+    margin-bottom:8px;
+    font-size:14.5px;
+    color:#2A2A24;
+  }
+  ul.points li::before{
+    content:"—";
+    position:absolute;
+    left:0;
+    color:var(--brass);
+  }
+
+  .placeholder{
+    background: rgba(122,46,46,0.08);
+    outline: 1px dashed rgba(122,46,46,0.5);
+    padding:0 3px;
+  }
+
+  /* skills grid */
+  .skills-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:22px 40px;
+  }
+  @media (max-width:600px){ .skills-grid{grid-template-columns:1fr;} }
+  .skill-block .k{
+    font-family:var(--mono);
+    font-size:10.5px;
+    text-transform:uppercase;
+    letter-spacing:0.1em;
+    color:var(--oxblood);
+    margin-bottom:8px;
+  }
+  .skill-block p{font-size:14.5px; color:#2A2A24;}
+  .chips{display:flex; flex-wrap:wrap; gap:8px;}
+  .chip{
+    font-family:var(--mono);
+    font-size:11.5px;
+    border:1px solid var(--ink);
+    padding:4px 10px;
+    color:var(--ink);
+  }
+
+  /* contact */
+  .contact-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:16px 32px;
+    background:var(--paper-2);
+    padding:28px;
+    border-left:3px solid var(--brass);
+  }
+  @media (max-width:600px){ .contact-grid{grid-template-columns:1fr;} }
+  .contact-grid .k{
+    font-family:var(--mono);
+    font-size:10px;
+    text-transform:uppercase;
+    letter-spacing:0.1em;
+    color:var(--muted);
+    margin-bottom:3px;
+  }
+  .contact-grid .v{font-size:15px;}
+
+  footer{
+    font-family:var(--mono);
+    font-size:10.5px;
+    color:var(--muted);
+    margin-top:40px;
+    padding-top:20px;
+    border-top:1px solid var(--rule);
+  }
+
+  /* ---------- print ---------- */
+  @media print{
+    .docket{position:static; height:auto; padding:24px 28px;}
+    .print-btn{display:none;}
+    .wrap{grid-template-columns:220px 1fr;}
+    main{padding:24px 32px;}
+    body{background:white;}
+    .placeholder{outline:1px dashed #999; background:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- ===================== DOCKET / SIDEBAR ===================== -->
+  <aside class="docket">
+    <div class="docket-top">
+      <div class="case-no">No. 2026&nbsp;—&nbsp;LEGAL/SALES</div>
+      <div class="in-re">In the matter of</div>
+      <h1>Beñat<br>Sweet-Zapata</h1>
+      <div class="role-line">Legal Assistant &amp; Sales Development<br>San Francisco, CA</div>
+
+      <nav class="exhibits">
+        <a href="#summary"><span><span class="tag">§</span>Summary</span></a>
+        <a href="#exhibit-a"><span><span class="tag">A</span>Experience</span></a>
+        <a href="#exhibit-b"><span><span class="tag">B</span>Education</span></a>
+        <a href="#exhibit-c"><span><span class="tag">C</span>Skills &amp; Languages</span></a>
+        <a href="#exhibit-d"><span><span class="tag">D</span>Contact</span></a>
+      </nav>
+
+      <div class="btn-row">
+        <a class="print-btn" href="https://www.linkedin.com/in/benatsweetzapata" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <button class="print-btn" onclick="window.print()">Download / Print</button>
+      </div>
+    </div>
+
+    <div class="docket-bottom">
+      University of Miami<br>
+      B.A. History · Class of 2026<br>
+      Bilingual — Spanish / English
+    </div>
+  </aside>
+
+  <!-- ===================== MAIN ===================== -->
+  <main>
+
+    <p class="lede" id="summary">
+      History graduate from the University of Miami, <em>expected May 2026</em>, pre-law track. Legal casework from a fellowship in Madrid, independent legal research on First Amendment case law, and client-facing experience in high-volume service settings. Fluent in English and Spanish.
+    </p>
+
+    <!-- EXHIBIT A -->
+    <section class="exhibit" id="exhibit-a">
+      <div class="exhibit-head">
+        <span class="letter">EXHIBIT A</span>
+        <h2>Experience</h2>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <h3>Legal Fellow</h3>
+          <a class="place org-link" href="https://www.lexfellowship.org/" target="_blank" rel="noopener">Lex Fellowship Program, Madrid, Spain ↗</a>
+          <span class="dates">May – Jun 2025</span>
+        </div>
+        <ul class="points">
+          <li>Worked with attorneys from four Spanish firms — Senn Ferrero, Elzaburu, López-Ibor DPM, Islaw — across civil, IP, criminal, and commercial matters.</li>
+          <li>Analyzed case files and drafted mock litigation strategy for active cases.</li>
+          <li>Observed three proceedings at the Juzgados de Instrucción and the Constitutional Court of Spain, comparing EU inquisitorial and U.S. adversarial procedure.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <h3>Legal Research &amp; Writing Memo Author</h3>
+          <span class="place">Independent Legal Research Project, San Francisco, CA</span>
+          <span class="dates">Jun – Jul 2025</span>
+        </div>
+        <ul class="points">
+          <li>Researched four First Amendment student-speech Supreme Court cases: Tinker, Fraser, Morse, Mahanoy v. B.L.</li>
+          <li>Drafted a seven-page memorandum applying IRAC methodology and policy analysis.</li>
+          <li>Tracked sources across 42 U.S.C. § 1983, Cornell LII, Oyez, and ACLU databases.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <h3>Server &amp; Busser</h3>
+          <a class="place org-link" href="https://www.bettyzlatchin.com/" target="_blank" rel="noopener">Betty Zlatchin Catering, San Francisco, CA ↗</a>
+          <span class="dates">Jun – Aug 2024</span>
+        </div>
+        <ul class="points">
+          <li>Managed high-volume guest interactions in fast-paced event environments.</li>
+          <li>Coordinated with cross-functional teams to execute events under tight deadlines.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- EXHIBIT B -->
+    <section class="exhibit" id="exhibit-b">
+      <div class="exhibit-head">
+        <span class="letter">EXHIBIT B</span>
+        <h2>Education</h2>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <h3>University of Miami</h3>
+          <a class="place org-link" href="https://www.miami.edu/" target="_blank" rel="noopener">College of Arts and Sciences, Coral Gables, FL ↗</a>
+          <span class="dates">Expected May 2026</span>
+        </div>
+        <ul class="points">
+          <li>B.A. in History, Pre-Law Track</li>
+          <li>Minor in Classics · Minor in Marketing, Miami Herbert Business School</li>
+          <li>Provost Honor Roll (Spring 2025, Fall 2025) · Dean's List (Fall 2025, Spring 2025, Spring 2026)</li>
+          <li>Coursework: Modern European History, History of the Second World War, History of Cuba, The Roman Empire, Ancient Greece, Ancient Medicine, Professional Selling, International Marketing</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <h3>Study Abroad</h3>
+          <span class="place">University of Miami Program, Rome, Italy</span>
+          <span class="dates">Aug – Dec 2022</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXHIBIT C -->
+    <section class="exhibit" id="exhibit-c">
+      <div class="exhibit-head">
+        <span class="letter">EXHIBIT C</span>
+        <h2>Skills &amp; Languages</h2>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-block">
+          <div class="k">Languages</div>
+          <p>English — fluent<br>Spanish — fluent</p>
+        </div>
+        <div class="skill-block">
+          <div class="k">Legal</div>
+          <p>Legal research, IRAC writing, case analysis, statutory interpretation. Exposure to civil, IP, criminal, and commercial matters.</p>
+        </div>
+        <div class="skill-block">
+          <div class="k">Business &amp; Sales</div>
+          <p>Relationship building, client communication, prospect research, problem solving, professional presentations.</p>
+        </div>
+        <div class="skill-block">
+          <div class="k">Tools</div>
+          <div class="chips">
+            <span class="chip">Microsoft Office</span>
+            <span class="chip">Google Workspace</span>
+            <span class="chip">Claude</span>
+            <span class="chip">ChatGPT</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="entry" style="margin-top:28px;">
+        <div class="entry-head"><h3 style="font-size:15px;">Certifications</h3></div>
+        <ul class="points">
+          <li>LinkedIn Skill Assessment Badge</li>
+          <li>UniAthena Basics in Legal Writing Certificate</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- EXHIBIT D -->
+    <section class="exhibit" id="exhibit-d">
+      <div class="exhibit-head">
+        <span class="letter">EXHIBIT D</span>
+        <h2>Contact</h2>
+      </div>
+
+      <div class="contact-grid">
+        <div>
+          <div class="k">Email</div>
+          <div class="v">benatsolsweet@gmail.com</div>
+        </div>
+        <div>
+          <div class="k">Phone</div>
+          <div class="v">+1 415 470 6358</div>
+        </div>
+        <div>
+          <div class="k">LinkedIn</div>
+          <div class="v"><a class="org-link" style="font-style:normal;" href="https://www.linkedin.com/in/benatsweetzapata" target="_blank" rel="noopener">linkedin.com/in/benatsweetzapata ↗</a></div>
+        </div>
+        <div>
+          <div class="k">Location</div>
+          <div class="v">San Francisco, CA — open to relocation</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Last updated — August 2026
+    </footer>
+
+  </main>
+</div>
+
+</body>
+</html>
